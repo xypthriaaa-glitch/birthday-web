@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday, Sayangku 🤍</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Georgia,serif;
+    color:white;
+    text-align:center;
+    background:
+        radial-gradient(circle at 50% 20%,rgba(255,70,150,.20),transparent 35%),
+        linear-gradient(180deg,#09000f 0%,#25051f 48%,#680b45 100%);
+}
+
+/* BINTANG */
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.7;
+    background-image:
+        radial-gradient(circle,#fff 1px,transparent 1px),
+        radial-gradient(circle,#ff9dce 1px,transparent 1px);
+    background-size:65px 65px,100px 100px;
+}
+
+/* BULAN */
+.moon{
+    position:fixed;
+    top:35px;
+    left:50%;
+    transform:translateX(-50%);
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    background:#ffd8e9;
+    box-shadow:0 0 35px #ff72b1;
+    z-index:2;
+}
+
+.moon::after{
+    content:"";
+    position:absolute;
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:#10000f;
+    left:20px;
+    top:-10px;
+}
+
+/* LAMPU */
+.lights{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100px;
+    pointer-events:none;
+    z-index:3;
+}
+
+.bulb{
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#ffd6e8;
+    box-shadow:0 0 18px #ff70ae;
+}
+
+.b1{left:8%;top:42px}
+.b2{left:25%;top:18px}
+.b3{right:25%;top:18px}
+.b4{right:8%;top:42px}
+
+/* HALAMAN */
+.page{
+    position:relative;
+    z-index:5;
+    width:100%;
+    max-width:650px;
+    margin:auto;
+    padding:125px 20px 50px;
+}
+
+/* JUDUL */
+.title{
+    color:#ff9dca;
+    font-size:27px;
+    font-style:italic;
+    text-shadow:0 0 18px #ff4f9b;
+    margin-bottom:15px;
+}
+
+.name{
+    font-size:clamp(32px,8vw,58px);
+    line-height:1.15;
+    color:white;
+    text-shadow:
+        0 0 10px #ff6ba9,
+        0 0 25px #ff3f91,
+        0 0 45px rgba(255,50,140,.5);
+    margin-bottom:22px;
+}
+
+.intro{
+    color:#ffd7e8;
+    font-size:17px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* CARD */
+.card{
+    padding:30px 23px;
+    margin-top:25px;
+    border-radius:25px;
+    background:rgba(35,5,30,.72);
+    border:1px solid rgba(255,120,180,.45);
+    box-shadow:
+        0 0 30px rgba(255,50,140,.2),
+        inset 0 0 25px rgba(255,70,150,.05);
+}
+
+/* AMPLOP */
+.envelope{
+    font-size:85px;
+    margin:10px 0 20px;
+    filter:drop-shadow(0 0 12px #ff5ca5);
+    animation:floating 2s ease-in-out infinite;
+}
+
+@keyframes floating{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+/* BUTTON */
+button{
+    border:1px solid #ffb0d0;
+    border-radius:35px;
+    padding:15px 30px;
+    background:linear-gradient(135deg,#ff4f91,#d92773);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,70,145,.5);
+}
+
+button:active{
+    transform:scale(.94);
+}
+
+/* SURAT */
+#surat{
+    display:none;
+    animation:muncul 1.2s ease;
+}
+
+@keyframes muncul{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card-title{
+    color:#ffacd0;
+    font-size:22px;
+    font-style:italic;
+    margin-bottom:20px;
+}
+
+/* PESAN */
+.message{
+    color:#ffe1ed;
+    font-size:16px;
+    line-height:1.95;
+    text-align:left;
+}
+
+.message p{
+    margin-bottom:22px;
+}
+
+.message b{
+    color:#ff9dc9;
+}
+
+.center{
+    text-align:center;
+}
+
+/* PEMISAH */
+.divider{
+    margin:25px 0;
+    color:#ff82b9;
+    letter-spacing:7px;
+    text-align:center;
+}
+
+/* TANDA TANGAN */
+.signature{
+    margin-top:30px;
+    color:#ff9dc9;
+    font-size:19px;
+    font-style:italic;
+    text-align:center;
+}
+
+/* HATI */
+.heart{
+    position:fixed;
+    bottom:-30px;
+    pointer-events:none;
+    z-index:10;
+    animation:naik linear forwards;
+}
+
+@keyframes naik{
+    from{
+        transform:translateY(0) scale(.8);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* FOOTER */
+.footer{
+    margin-top:30px;
+    color:#ff9fc9;
+    font-style:italic;
+}
+
+/* MOBILE */
+@media(max-width:480px){
+    .page{
+        padding-left:16px;
+        padding-right:16px;
+    }
+
+    .title{
+        font-size:23px;
+    }
+
+    .name{
+        font-size:34px;
+    }
+
+    .intro{
+        font-size:15px;
+    }
+
+    .card{
+        padding:25px 18px;
+    }
+
+    .message{
+        font-size:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="musikHBD" loop preload="none">
+    <source src="./ssstik.io_1786288935922.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<div class="lights">
+    <div class="bulb b1"></div>
+    <div class="bulb b2"></div>
+    <div class="bulb b3"></div>
+    <div class="bulb b4"></div>
+</div>
+
+<div class="page">
+
+    <div class="title">
+        ♡ Happy Birthday ♡
+    </div>
+
+    <div class="name">
+        Muhammad Rifqi Alvi Fauzi
+    </div>
+
+    <div class="intro">
+        Happy birthday, sayangku. 🤍<br>
+        Today is your day. 🎂
+    </div>
+
+    <div class="card">
+
+        <div class="card-title">
+            Untuk kamu, yang selalu berarti. ❤️
+        </div>
+
+        <div class="envelope">
+            💌
+        </div>
+
+        <button onclick="bukaPesan()">
+            💌 Buka Pesan Untukmu
+        </button>
+
+    </div>
+
+    <div class="card" id="surat">
+
+        <div class="card-title">
+            Happy Birthday, Sayangku 🤍
+        </div>
+
+        <div class="message">
+
+            <p>Happy birthday, sayangku. 🤍</p>
+
+            <p>
+                Today is your day, and honestly… I don’t even know where to start,
+                because there are so many things I want to say to you.
+                So many feelings that sometimes words just aren’t enough to explain.
+                Tapi aku mau tetap mencoba, karena kamu pantas mendengar semua hal baik
+                yang mungkin selama ini belum cukup sering aku ucapkan.
+            </p>
+
+            <p>
+                Selamat bertambah usia, sayang. 🎂🤍<br>
+                I hope this new chapter of your life brings you more happiness,
+                more peace, more reasons to smile, and less reasons to question
+                whether you are enough.
+            </p>
+
+            <p>
+                Karena buat aku, kamu itu sudah lebih dari cukup.
+            </p>
+
+            <p>
+                Aku tahu mungkin ada hari-hari di mana kamu merasa capek.
+                Ada saat-saat kamu merasa semuanya terlalu berat,
+                atau bahkan merasa nggak ada yang benar-benar mengerti
+                apa yang sedang kamu rasakan.
+            </p>
+
+            <p>
+                And maybe sometimes you smile in front of everyone,
+                while deep inside, you're actually tired.
+            </p>
+
+            <p class="center">
+                <b>You are not alone. 🤍</b>
+            </p>
+
+            <p>
+                Selama aku masih ada di sini, kamu nggak harus melewati semuanya sendirian.
+                You have me.
+            </p>
+
+            <p>
+                Kamu boleh capek. Kamu boleh cerita. Kamu boleh diam.
+                Kamu boleh nangis.
+            </p>
+
+            <p class="center">
+                <b>You don't always have to be strong, sayang.</b>
+            </p>
+
+            <p>
+                Kalau suatu hari kamu merasa dunia terlalu berisik, come to me.
+                Kalau semuanya terlalu berat, lean on me.
+                Kalau kamu lagi nggak baik-baik saja,
+                you don't have to pretend that you're okay around me.
+            </p>
+
+            <p>
+                And if one day you forget how loved you are,
+                I hope you remember me.
+            </p>
+
+            <p>
+                Remember that there is someone who thinks about you,
+                worries about you, waits for you, misses you,
+                and loves you even on the days when you don't feel lovable.
+            </p>
+
+            <p>
+                Aku juga mau kamu tahu kalau sebenarnya kamu nggak cuma punya aku.
+            </p>
+
+            <p class="center">
+                <b>Kamu punya kita. 🤍</b>
+            </p>
+
+            <p>
+                Ada aku, dan ada anak-anak kecil kita yang mungkin memang bukan
+                anak kandung kita, cuma anak angkat dari dunia Roblox.
+                Tapi somehow… mereka tetap menjadi bagian kecil dari cerita kita. 😭
+            </p>
+
+            <p>
+                Mungkin bagi orang lain mereka cuma avatar,
+                cuma karakter di game, cuma “anak Roblox”.
+                Tapi buat kita, mereka pernah menjadi alasan kita ketawa,
+                pernah membuat hari-hari kita lebih ramai,
+                dan menjadi bagian dari memories yang kita buat bersama.
+            </p>
+
+            <p>
+                So whenever you feel alone, please remember our little family.
+            </p>
+
+            <p>
+                Ada aku yang akan tetap nemenin kamu.
+                Ada anak-anak kita yang random, kadang ngeselin,
+                kadang bikin ketawa, tapi tetap bagian dari cerita kecil kita. 😭🤍
+            </p>
+
+            <p>
+                Maybe our family isn't perfect.
+                Maybe it's not a traditional family.
+                Maybe we're just two people who met, fell in love,
+                and somehow ended up having a bunch of Roblox children along the way. 😭
+            </p>
+
+            <p class="center">
+                <b>But I wouldn't trade those memories for anything.</b>
+            </p>
+
+            <p>
+                Aku berharap di umur kamu yang baru ini,
+                kamu bisa lebih sayang sama diri kamu sendiri.
+                Jangan terlalu keras sama diri sendiri hanya karena hidup
+                belum berjalan sesuai yang kamu mau.
+            </p>
+
+            <p class="center">
+                <b>You're not behind. You're just on your own journey.</b>
+            </p>
+
+            <p>
+                Aku akan selalu bangga sama kamu,
+                bahkan untuk hal-hal kecil yang mungkin menurut kamu nggak berarti.
+            </p>
+
+            <p>
+                Aku bangga ketika kamu tetap bertahan meskipun kamu capek.
+                Aku bangga ketika kamu masih mencoba meskipun sebelumnya gagal.
+                Aku bangga ketika kamu tetap menjadi dirimu sendiri.
+            </p>
+
+            <p class="center">
+                <b>And I hope you know how precious you are to me.</b>
+            </p>
+
+            <p>
+                Thank you for existing.
+            </p>
+
+            <p>
+                Thank you for coming into my life.
+            </p>
+
+            <p>
+                Thank you for every laugh, every conversation,
+                every random moment, every little argument,
+                every goodnight, every good morning,
+                and every silly thing we did together.
+            </p>
+
+            <p>
+                Thank you for being you.
+            </p>
+
+            <p>
+                Aku nggak tahu sejauh apa perjalanan kita nanti.
+                I don't know what the future will look like.
+                Tapi aku harap kita selalu ingat kenapa kita mulai.
+            </p>
+
+            <p>
+                Aku nggak mau cuma mencintai kamu ketika semuanya mudah.
+                I want to love you when things are complicated too.
+            </p>
+
+            <p class="center">
+                <b>I'm here.</b>
+            </p>
+
+            <p>
+                Mungkin aku nggak selalu berada tepat di samping kamu secara fisik.
+                Tapi hati aku selalu punya ruang untuk kamu.
+            </p>
+
+            <p>
+                Di hari ulang tahunmu ini, aku nggak cuma berharap kamu mendapatkan hadiah,
+                uang, atau hal-hal yang kamu inginkan.
+            </p>
+
+            <p>
+                Aku berharap kamu mendapatkan peace.
+                Aku berharap kamu menemukan alasan untuk tersenyum lagi.
+                Aku berharap semua luka yang selama ini kamu simpan perlahan sembuh.
+            </p>
+
+            <p class="center">
+                <b>Because you are worth celebrating. 🤍</b>
+            </p>
+
+            <p>
+                Happy birthday, my love. 🤍
+            </p>
+
+            <p>
+                Semoga panjang umur. Semoga sehat selalu.
+                Semoga semua impian yang kamu simpan diam-diam
+                satu per satu bisa menjadi kenyataan.
+            </p>
+
+            <p>
+                And when life gets hard,
+                I hope you remember that there is still someone
+                waiting to hear your story.
+            </p>
+
+            <p class="center">
+                <b>Aku.</b>
+            </p>
+
+            <p>
+                Jadi jangan pernah merasa kamu sendirian, ya?
+            </p>
+
+            <p>
+                Because somewhere in this big world,
+                there is a girl who loves you,
+                worries about you, misses you,
+                and is incredibly grateful that you were born.
+            </p>
+
+            <p>
+                I'm grateful that the world got you.
+            </p>
+
+            <p>
+                And even more grateful that somehow…
+                I got to love you.
+            </p>
+
+            <p class="center">
+                <b>Happy birthday, sayangku. 🎂🤍</b>
+            </p>
+
+            <p>
+                May this year be kinder to you.<br>
+                May your heart be lighter.<br>
+                May your smile be brighter.<br>
+                May your dreams come closer.
+            </p>
+
+            <p class="center">
+                <b>
+                    No matter how dark the night gets,
+                    you will always have a place to come home to.
+                </b>
+            </p>
+
+            <p class="center">
+                <b>You have me.</b>
+            </p>
+
+            <p class="center">
+                <b>Always. 🤍</b>
+            </p>
+
+            <p>
+                I love you more than I can put into words.
+            </p>
+
+            <p>
+                Happy birthday, my favorite person.<br>
+                My love.<br>
+                My home.<br>
+                And the father of our very chaotic Roblox children. 😭🤍
+            </p>
+
+            <p class="center">
+                <b>I’m so, so glad you were born. 🤍</b>
+            </p>
+
+        </div>
+
+        <div class="divider">
+            ♡ ♡ ♡
+        </div>
+
+        <div class="signature">
+            With all my love,<br><br>
+            Your girl ❤️
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with love, especially for you ❤️
+    </div>
+
+</div>
+
+<script>
+
+function bukaPesan(){
+
+    const musik = document.getElementById("musikHBD");
+    const surat = document.getElementById("surat");
+
+    /* BUKA SURAT */
+    surat.style.display = "block";
+
+    /* MUSIK */
+    musik.volume = 0.7;
+
+    musik.play()
+        .then(() => {
+            console.log("Musik berhasil diputar ❤️");
+        })
+        .catch((error) => {
+            console.log("Musik gagal:",error);
+        });
+
+    /* SCROLL */
+    setTimeout(() => {
+        surat.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+    },100);
+
+    /* HATI */
+    for(let i=0;i<25;i++){
+
+        setTimeout(() => {
+            buatHati();
+        },i*100);
+
+    }
+}
+
+function buatHati(){
+
+    const hati = document.createElement("div");
+
+    hati.className = "heart";
+
+    const jenis = [
+        "❤️",
+        "💗",
+        "💕",
+        "💖",
+        "💘"
+    ];
+
+    hati.innerHTML =
+        jenis[Math.floor(Math.random()*jenis.length)];
+
+    hati.style.left =
+        Math.random()*100+"vw";
+
+    hati.style.fontSize =
+        (15+Math.random()*25)+"px";
+
+    hati.style.animationDuration =
+        (4+Math.random()*4)+"s";
+
+    document.body.appendChild(hati);
+
+    setTimeout(() => {
+        hati.remove();
+    },8000);
+}
+
+</script>
+
+</body>
+</html>
